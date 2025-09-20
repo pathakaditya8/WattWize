@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watt Wize: The Future of Smart Energy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #101014;
+            color: #e0e0e0;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        .card {
+    background: #1c1c21;
+    border: 1px solid #333;
+    border-radius: 20px;
+    /* Increase width and height for bigger feature boxes */
+    min-height: 420px;
+    min-width: 380px;
+    padding: 8rem 3rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+
+}
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+        }
+        .accent-text {
+            color: #00e6a3;
+            font-weight: 700;
+        }
+        .section-padding {
+            padding: 10rem 0;
+        }
+        .video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: 0;
+            filter: brightness(0.2) saturate(1.2);
+            opacity: 0.8;
+        }
+        .hero-overlay {
+            position: relative;
+            z-index: 1;
+        }
+        .nav-link {
+            color: #fff;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: #00e6a3;
+        }
+        .btn-main {
+            background: #00e6a3;
+            color: #101014;
+            border-radius: 9999px;
+            padding: 0.9rem 2.5rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 230, 163, 0.3);
+        }
+        .btn-main:hover {
+            background: #fff;
+            color: #101014;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 230, 163, 0.5);
+        }
+        .btn-accent {
+            border: 2px solid #00e6a3;
+            color: #00e6a3;
+            background: transparent;
+            border-radius: 9999px;
+            padding: 0.9rem 2.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-accent:hover {
+            background: #00e6a3;
+            color: #101014;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 230, 163, 0.2);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: #00e6a3;
+            text-shadow: 0 0 10px rgba(0, 230, 163, 0.5);
+            transition: transform 0.3s ease;
+        }
+        .card:hover .feature-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+        .feature-title {
+            color: #fff;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .feature-desc {
+            color: #b0b0b0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-content h1 {
+            animation: fadeIn 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        .hero-content p {
+            animation: fadeIn 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s forwards;
+            animation-delay: 0.5s;
+        }
+        .hero-content .flex {
+            animation: fadeIn 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1s forwards;
+            animation-delay: 1s;
+        }
+        .dhruv {
+            font-size: 1.125rem;
+            color: #d0d0d0;
+            line-height: 1.75;
+            margin-top: 1rem;
+            text-align: justify;
+            text-justify: inter-word;
+            letter-spacing: 0.5px;
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#101014]/80 backdrop-blur-sm py-5">
+        <nav class="container flex justify-between items-center">
+            <a href="#hero" class="text-3xl font-extrabold text-white font-['Montserrat']">Watt<span class="accent-text">Wize</span></a>
+            <div class="space-x-8 hidden md:flex items-center">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="explore.html" class="nav-link">Calculator</a>
+                <a href="bill.html" class="nav-link">Bill</a>
+                <a href="analyze.html" class="nav-link">Analysis</a>
+                <a href="bhelu.html" class="nav-link">Total-Usage</a>
+                <a href="login.html" class="btn-main">Login</a>
+            </div>
+            <button class="md:hidden text-2xl text-white">☰</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="relative min-h-screen flex items-center justify-center text-center section-padding pt-32 overflow-hidden">
+            <video class="video-bg" autoplay loop muted playsinline>
+                <source src="Creating_a_D_Chip_Like_Video.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay relative z-10 text-white hero-content">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-4 drop-shadow-xl font-['Montserrat'] leading-tight animate-fade-in-up">
+                    <span class="accent-text">Smarter Energy,</span> Lower Bills.
+                </h1>
+                <p class="text-lg md:text-2xl text-gray-300 max-w-3xl mx-auto mb-12 animate-fade-in">
+                    Harness the power of real-time appliance data to optimize usage and save money.
+                </p>
+            </div>
+        </section>
+
+        <section id="features" class="section-padding bg-[#15151A]">
+            <div class="container">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-center mb-16 font-['Montserrat']">
+                    The Smart Way to Save.
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card p-8 relative overflow-hidden cursor-pointer" onclick="showFeatureModal('appliance')">
+                        <img src="https://imgs.search.brave.com/SHhXKrk_lwzXKVl_ojOarac2CatKcSLFeNPKAAdWCY8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvNTI1/MTI1ODk3L3Bob3Rv/L2hvbWUtYXBwbGlh/bmNlcy1zZXQtb2Yt/aG91c2Vob2xkLWtp/dGNoZW4tdGVjaG5p/Y3MuanBnP3M9NjEy/eDYxMiZ3PTAmaz0y/MCZjPU5vbTc4YzM2/UmJqdHZGYS0wSGp0/MlhPWWh5bUxQTVo1/aHVZcS1XUWU5Mzg9"
+                             alt="Per-Appliance View" class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none rounded-2xl" />
+                        <span class="feature-icon mb-4 relative z-10"></span>
+                        <h3 class="feature-title text-2xl mb-2 relative z-10">Per-Appliance View</h3>
+                        <p class="feature-desc relative z-10">Pinpoint inefficient devices and track their consumption.</p>
+                    </div>
+                    <div class="card p-8 relative overflow-hidden cursor-pointer" onclick="showFeatureModal('health')">
+                        <img src="https://imgs.search.brave.com/og9fU5F18uYeAvoa-VjNslSh3vSX-vY6W_As_rbA3WU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWcu/ZnJlZXBpay5jb20v/ZnJlZS1waG90by9v/dmVyaGVhZC12aWV3/LWxhcHRvcC13aXRo/LXN0ZXRob3Njb3Bl/LXNwaXJhbC1ub3Rl/Ym9vay13aGl0ZS1k/ZXNrXzIzLTIxNDgx/Mjk2MzYuanBnP3Nl/bXQ9YWlzX2h5YnJp/ZCZ3PTc0MCZxPTgw"
+                             alt="Device Health" class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none rounded-2xl" />
+                        <span class="feature-icon mb-4 relative z-10"></span>
+                        <h3 class="feature-title text-2xl mb-2 relative z-10">Device Health</h3>
+                        <p class="feature-desc relative z-10">Monitor the efficiency of your appliances and know when to replace them.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal for feature details (moved outside .container for proper overlay) -->
+        <div id="feature-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 hidden">
+            <div class="bg-[#1c1c21] rounded-2xl p-8 max-w-lg w-full relative">
+                <button onclick="closeFeatureModal()" class="absolute top-4 right-4 text-gray-400 text-2xl hover:text-[#00e6a3]">&times;</button>
+                <div id="feature-modal-content"></div>
+            </div>
+        </div>
+
+        <section id="about" class="section-padding bg-[#15151A] flex flex-col md:flex-row items-center justify-center">
+            <div class="container flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h2 class="text-4xl md:text-5xl font-extrabold mb-6 accent-text font-['Montserrat'] animate_animated animate_fadeInDown">
+                        About Us
+                    </h2>
+                    <p class="dhruv" style="line-height:2;">
+                        <span class="font-bold text-[#00e6a3]">Watt Wize</span> Watt Wize is dedicated to revolutionizing how you manage your home's energy. We believe that understanding your electricity consumption shouldn't be a guessing game. Our cutting-edge chip provides you with granular, real-time data on every appliance, giving you the power to optimize usage, prevent waste, and save money. We're more than just a product; we're a complete smart energy ecosystem designed to make your life more efficient and sustainable.<br>
+                    </p>
+                    <div class="mt-8 flex gap-4">
+                        <a href="explore.html" class="btn-main font-['Montserrat'] text-lg shadow-lg hover:scale-105 transition-transform">Predict and Save Bill</a>
+                        <a href="analyze.html" class="btn-accent font-['Montserrat'] text-lg shadow-lg hover:scale-105 transition-transform">See Analysis</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center animate_animated animate_fadeInRight">
+                    <video class="rounded-2xl shadow-2xl w-full max-w-md border-4 border-[#00e6a3]" autoplay loop muted poster="">
+                        <source src="Video_Refinement_and_Delivery.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-padding bg-[#101014]">
+            <div class="container text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4 font-['Montserrat']">
+                    Ready to Take Control?
+                </h2>
+                <p class="text-lg md:text-xl text-gray-400 mb-12 max-w-3xl mx-auto">
+                    Contact our team to learn more about how Watt Wize can transform your energy usage.
+                </p>
+                <form class="max-w-xl mx-auto space-y-6 bg-[#1c1c21] p-10 rounded-2xl shadow-2xl">
+                    <input type="text" placeholder="Your Name" class="w-full p-4 rounded-xl bg-gray-800 text-white border border-gray-700 focus:outline-none focus:border-[#00e6a3]">
+                    <input type="email" placeholder="Your Email" class="w-full p-4 rounded-xl bg-gray-800 text-white border border-gray-700 focus:outline-none focus:border-[#00e6a3]">
+                    <textarea placeholder="Your Message" rows="5" class="w-full p-4 rounded-xl bg-gray-800 text-white border border-gray-700 focus:outline-none focus:border-[#00e6a3]"></textarea>
+                    <button type="submit" class="w-full btn-main">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-8 text-center text-gray-500 bg-[#15151A] border-t border-gray-800">
+        <p>&copy; 2025 Watt Wize. All rights reserved.</p>
+    </footer>
+
+    <script>
+    function showFeatureModal(feature) {
+        const modal = document.getElementById('feature-modal');
+        const content = document.getElementById('feature-modal-content');
+        let html = '';
+        if (feature === 'realtime') {
+            html = `<h3 class="text-2xl font-bold accent-text mb-4">Real-time Insights</h3>
+                <p class="mb-4">Live chart of your current power usage. (Demo below)</p>
+                <canvas id="demoChart" width="350" height="120"></canvas>
+                <script>
+                    setTimeout(function() {
+                        var ctx = document.getElementById('demoChart').getContext('2d');
+                        ctx.strokeStyle = '#00e6a3';
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.moveTo(10, 100);
+                        ctx.lineTo(80, 60);
+                        ctx.lineTo(160, 90);
+                        ctx.lineTo(240, 40);
+                        ctx.lineTo(320, 80);
+                        ctx.lineTo(340, 30);
+                        ctx.stroke();
+                    }, 100);
+                <\/script>`;
+        } else if (feature === 'appliance') {
+            html = `<h3 class="text-2xl font-bold accent-text mb-4">Per-Appliance View</h3>
+                <table class="w-full text-left mb-4">
+                    <tr><th>Appliance</th><th>Units (kWh)</th></tr>
+                    <tr><td>AC</td><td>4.2</td></tr>
+                    <tr><td>Fridge</td><td>1.6</td></tr>
+                    <tr><td>Geyser</td><td>2.3</td></tr>
+                    <tr><td>Lights</td><td>1.1</td></tr>
+                    <tr><td>Others</td><td>0.9</td></tr>
+                </table>`;
+        } else if (feature === 'recommend') {
+            html = `<h3 class="text-2xl font-bold accent-text mb-4">Smart Recommendations</h3>
+                <ul class="list-disc pl-6 text-gray-300">
+                    <li>Turn off AC when not in use</li>
+                    <li>Switch to LED bulbs</li>
+                    <li>Set geyser timer</li>
+                    <li>Monitor fridge temperature</li>
+                </ul>`;
+        } else if (feature === 'health') {
+            html = `<h3 class="text-2xl font-bold accent-text mb-4">Device Health</h3>
+                <p class="mb-2">AC: <span class="accent-text">Good</span></p>
+                <p class="mb-2">Fridge: <span class="accent-text">Needs Service</span></p>
+                <p class="mb-2">Geyser: <span class="accent-text">Optimal</span></p>
+                <p class="mb-2">Lights: <span class="accent-text">Replace 2 bulbs</span></p>`;
+        } else if (feature === 'ecosystem') {
+            html = `<h3 class="text-2xl font-bold accent-text mb-4">Ecosystem Modes</h3>
+                <div class="flex gap-4 mb-4">
+                    <button class="btn-main" onclick="alert('High Performance Mode Activated')">High Performance</button>
+                    <button class="btn-accent" onclick="alert('Power Saving Mode Activated')">Power Saving</button>
+                    <button class="btn-main" onclick="alert('Balanced Mode Activated')">Balanced</button>
+                </div>
+                <p>Switch between modes to optimize your energy usage.</p>`;
+        } else if (feature === 'analytics') {
+            html = `<h3 class="text-2xl font-bold accent-text mb-4">Data-Driven Analytics</h3>
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" alt="Analytics Chart" class="rounded-xl mb-4" />
+                <p>View historical usage and trends for smarter decisions.</p>`;
+        }
+        content.innerHTML = html;
+        modal.classList.remove('hidden');
+    }
+    function closeFeatureModal() {
+        document.getElementById('feature-modal').classList.add('hidden');
+    }
+    </script>
+</body>
+</html>

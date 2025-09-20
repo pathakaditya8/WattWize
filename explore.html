@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watt Wize | Explore & Predict Savings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #101014;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+        .card {
+            background: #1c1c21;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+            border: 1px solid #333;
+            padding: 2.5rem;
+        }
+        .accent-text {
+            color: #00e6a3;
+            font-weight: 700;
+        }
+        .btn-main {
+            background: #00e6a3;
+            color: #101014;
+            border-radius: 9999px;
+            padding: 0.7rem 2rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,230,163,0.3);
+        }
+        .btn-main:hover {
+            background: #fff;
+            color: #101014;
+        }
+        label {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-[#101014] shadow-md py-4">
+        <nav class="container flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold accent-text font-['Montserrat']">Watt Wize</a>
+            <div class="space-x-8 hidden md:flex">
+                <a href="index.html#features" class="nav-link">Features</a>
+                <a href="bill.html" class="nav-link">Bill</a>
+                <a href="analyze.html" class="nav-link">Analysis</a>
+                <a href="bhelu.html" class="nav-link">Total-Usage</a>
+            </div>
+            <a href="login.html" class="btn-main">Login</a>
+        </nav>
+    </header>
+    <main>
+        <div class="container">
+            <div class="card">
+                <h1 class="text-3xl font-extrabold accent-text mb-4 font-['Montserrat']">Explore & Predict Your Monthly Bill</h1>
+                <p class="mb-6 text-gray-300">Adjust your appliance usage below to see how much you could save on your monthly bill!</p>
+                <form id="predictForm" class="space-y-6">
+                    <div>
+                        <label for="acHours" class="block mb-2">AC Usage (hours/day):</label>
+                        <input type="number" id="acHours" name="acHours" min="0" max="24" value="8" class="w-full p-3 rounded-xl bg-gray-800 text-white border border-gray-700 focus:outline-none focus:border-[#00e6a3]">
+                    </div>
+                    <div>
+                        <label for="fridgeHours" class="block mb-2">Fridge Usage (hours/day):</label>
+                        <input type="number" id="fridgeHours" name="fridgeHours" min="0" max="24" value="24" class="w-full p-3 rounded-xl bg-gray-800 text-white border border-gray-700 focus:outline-none focus:border-[#00e6a3]">
+                    </div>
+                    <div>
+                        <label for="geyserHours" class="block mb-2">Geyser Usage (hours/day):</label>
+                        <input type="number" id="geyserHours" name="geyserHours" min="0" max="24" value="2" class="w-full p-3 rounded-xl bg-gray-800 text-white border border-gray-700 focus:outline-none focus:border-[#00e6a3]">
+                    </div>
+                    <div>
+                        <label for="lightsHours" class="block mb-2">Lights Usage (hours/day):</label>
+                        <input type="number" id="lightsHours" name="lightsHours" min="0" max="24" value="6" class="w-full p-3 rounded-xl bg-gray-800 text-white border border-gray-700 focus:outline-none focus:border-[#00e6a3]">
+                    </div>
+                    <div>
+                        <label for="othersHours" class="block mb-2">Other Appliances (hours/day):</label>
+                        <input type="number" id="othersHours" name="othersHours" min="0" max="24" value="4" class="w-full p-3 rounded-xl bg-gray-800 text-white border border-gray-700 focus:outline-none focus:border-[#00e6a3]">
+                    </div>
+                    <button type="submit" class="w-full btn-main mt-4">Predict Bill</button>
+                </form>
+                <div id="result" class="mt-8 text-xl font-bold accent-text"></div>
+                <div id="savings" class="mt-2 text-lg text-green-400"></div>
+            </div>
+        </div>
+    </main>
+    <footer class="py-8 text-center text-gray-500 bg-[#15151A] border-t border-gray-800 mt-12">
+        <p>&copy; 2025 Watt Wize. All rights reserved.</p>
+    </footer>
+    <script>
+        // Example appliance rates (kWh per hour)
+        const rates = {
+            ac: 1.5,        // AC uses 1.5 kWh per hour
+            fridge: 0.08,   // Fridge uses 0.08 kWh per hour
+            geyser: 2.0,    // Geyser uses 2.0 kWh per hour
+            lights: 0.12,   // Lights use 0.12 kWh per hour
+            others: 0.2     // Others use 0.2 kWh per hour
+        };
+        const unitRate = 8; // Rs per kWh
+
+        document.getElementById('predictForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const ac = Number(document.getElementById('acHours').value);
+            const fridge = Number(document.getElementById('fridgeHours').value);
+            const geyser = Number(document.getElementById('geyserHours').value);
+            const lights = Number(document.getElementById('lightsHours').value);
+            const others = Number(document.getElementById('othersHours').value);
+
+            // Monthly calculation (30 days)
+            const acUnits = ac * rates.ac * 30;
+            const fridgeUnits = fridge * rates.fridge * 30;
+            const geyserUnits = geyser * rates.geyser * 30;
+            const lightsUnits = lights * rates.lights * 30;
+            const othersUnits = others * rates.others * 30;
+
+            const totalUnits = acUnits + fridgeUnits + geyserUnits + lightsUnits + othersUnits;
+            const bill = Math.round(totalUnits * unitRate);
+
+            document.getElementById('result').innerText = `Estimated Monthly Bill: ₹${bill}`;
+
+            // Example: If AC is not used
+            const billWithoutAC = Math.round((fridgeUnits + geyserUnits + lightsUnits + othersUnits) * unitRate);
+            if (ac > 0) {
+                document.getElementById('savings').innerText = `If you don't run AC, you could save ₹${bill - billWithoutAC} this month!`;
+            } else {
+                document.getElementById('savings').innerText = '';
+            }
+        });
+    </script>
+</body>
+</html>
